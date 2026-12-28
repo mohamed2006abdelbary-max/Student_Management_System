@@ -1,12 +1,16 @@
 import database as db
 
 
-def ask_text(prompt):
+def ask_text(prompt, letters_only=False):
     while True:
         value = input(prompt).strip()
-        if value:
-            return value
-        print("This field is required.")
+        if not value:
+            print("This field is required.")
+            continue
+        if letters_only and not all(ch.isalpha() or ch.isspace() for ch in value):
+            print("Please enter letters only (no numbers).")
+            continue
+        return value
 
 
 def ask_number(prompt, minimum, maximum, number_type=int):
@@ -31,9 +35,9 @@ def show(students):
 
 def add():
     db.add_student(
-        ask_text("Name: "),
+        ask_text("Name: ", letters_only=True),
         ask_number("Age (16-80): ", 16, 80),
-        ask_text("Department: ").upper(),
+        ask_text("Department: ", letters_only=True).upper(),
         ask_number("Grade (0-100): ", 0, 100, float),
     )
     print("Student added.")
@@ -96,5 +100,5 @@ def main():
             print("Invalid choice.")
 
 
-if __name__ == "__main__":
+if name == "main":
     main()
