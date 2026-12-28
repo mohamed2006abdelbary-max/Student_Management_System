@@ -27,3 +27,7 @@ A simple student management system built with Python and SQLite.
 ```
 python main.py
 ```
+
+## Screenshot
+
+![Uploading {3B4C5450-126A-4995-A3F5-E9C93634B26E}.png…]()
