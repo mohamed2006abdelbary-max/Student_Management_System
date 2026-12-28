@@ -2,6 +2,15 @@
 
 A simple student management system built with Python and SQLite.
 
+## Features
+- Add a new student (name, age, department, grade)
+- Show all students
+- Search students by name
+- Update a student's grade
+- Delete a student (with confirmation)
+- Department report (student count and average grade)
+- Input validation
+
 ## Technologies
 - Python
 - SQLite
